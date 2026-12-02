@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Muhammad Adhi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body style="background-color: #0d1117; color: #e2e8f0; overflow-y: auto;">
+
+    <!-- NAVIGASI FIXED DI PALING ATAS -->
+    <header class="beranda-nav nav-solid" style="background-color: #161b22; border-bottom: 1px solid #30363d;">
+        <a href="index.html" class="nav-brand" style="color: #ffffff; font-weight: bold; font-size: 1.1rem; text-decoration: none;">Adhi</a>
+        <nav>
+            <a href="index.html" class="nav-link" style="text-decoration: none; margin-left: 35px; font-weight: 600; font-size: 0.95rem; color: #8b949e;">Home</a>
+            <a href="about.html" class="nav-link" style="text-decoration: none; margin-left: 35px; font-weight: 600; font-size: 0.95rem; color: #8b949e;">About</a>
+            <a href="contact.html" class="nav-link" style="text-decoration: none; margin-left: 35px; font-weight: 600; font-size: 0.95rem; color: #38bdf8;">Contact</a>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA HALAMAN CONTACT -->
+    <main class="beranda-main revealed" style="position: relative; inset: auto; padding-top: 130px; opacity: 1; pointer-events: auto; transform: none; background-color: #0d1117;">
+        <div class="content-wrapper">
+            
+            <!-- Header Halaman -->
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h1 style="font-size: 2.8rem; font-weight: 800; color: #ffffff; margin-bottom: 12px;">Hubungi Saya</h1>
+                <p style="font-size: 1.05rem; color: #8b949e;">Silakan kirimkan pesan untuk diskusi proyek, kolaborasi pembuatan website, atau pertanyaan lainnya.</p>
+            </div>
+
+            <!-- Grid Informasi Kontak & Form -->
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start; margin-bottom: 60px;">
+                
+                <!-- Kotak Informasi Kontak -->
+                <div style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <h2 style="font-size: 1.3rem; font-weight: 700; color: #ffffff; margin-bottom: 12px;">Informasi Kontak</h2>
+                    <p style="font-size: 0.95rem; color: #8b949e; line-height: 1.6; margin-bottom: 25px;">Terbuka untuk diskusi seputar desain UI/UX, pengembangan website statis, dan pengembangan game.</p>
+                    
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 18px; color: #c9d1d9; font-size: 0.95rem;">
+                        <div style="width: 40px; height: 40px; background: #0d1117; border: 1px solid #30363d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38bdf8;"><i class="fa-solid fa-envelope"></i></div>
+                        <span>muhammad.adhi@example.com</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 18px; color: #c9d1d9; font-size: 0.95rem;">
+                        <div style="width: 40px; height: 40px; background: #0d1117; border: 1px solid #30363d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38bdf8;"><i class="fa-solid fa-location-dot"></i></div>
+                        <span>Surakarta, Jawa Tengah, Indonesia</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; color: #c9d1d9; font-size: 0.95rem;">
+                        <div style="width: 40px; height: 40px; background: #0d1117; border: 1px solid #30363d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38bdf8;"><i class="fa-brands fa-github"></i></div>
+                        <span>github.com/muhammadadhi</span>
+                    </div>
+                </div>
+
+                <!-- Form Kontak dengan Validasi HTML -->
+                <form style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);" action="#" method="post" onsubmit="alert('Terima kasih! Pesan Anda telah berhasil dikirim.'); return false;">
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label for="nama" style="display: block; font-size: 0.9rem; font-weight: 600; color: #c9d1d9; margin-bottom: 8px;">Nama Lengkap *</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required style="width: 100%; padding: 12px 15px; border: 1px solid #30363d; border-radius: 8px; font-size: 0.95rem; background: #0d1117; color: #ffffff;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="email" style="display: block; font-size: 0.9rem; font-weight: 600; color: #c9d1d9; margin-bottom: 8px;">Alamat Email *</label>
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" required style="width: 100%; padding: 12px 15px; border: 1px solid #30363d; border-radius: 8px; font-size: 0.95rem; background: #0d1117; color: #ffffff;">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label for="subjek" style="display: block; font-size: 0.9rem; font-weight: 600; color: #c9d1d9; margin-bottom: 8px;">Topik Pesan *</label>
+                        <select id="subjek" name="subjek" required style="width: 100%; padding: 12px 15px; border: 1px solid #30363d; border-radius: 8px; font-size: 0.95rem; background: #0d1117; color: #ffffff;">
+                            <option value="" style="background: #161b22;">-- Pilih Topik --</option>
+                            <option value="web" style="background: #161b22;">Pembuatan Website</option>
+                            <option value="uiux" style="background: #161b22;">Desain UI/UX Figma</option>
+                            <option value="game" style="background: #161b22;">Kolaborasi Game</option>
+                            <option value="lainnya" style="background: #161b22;">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <label for="pesan" style="display: block; font-size: 0.9rem; font-weight: 600; color: #c9d1d9; margin-bottom: 8px;">Pesan *</label>
+                        <textarea id="pesan" name="pesan" rows="4" placeholder="Tuliskan pesan Anda di sini..." required style="width: 100%; padding: 12px 15px; border: 1px solid #30363d; border-radius: 8px; font-size: 0.95rem; background: #0d1117; color: #ffffff; resize: vertical;"></textarea>
+                    </div>
+
+                    <button type="submit" style="background-color: #38bdf8; color: #0d1117; font-weight: 700; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1rem; transition: background-color 0.2s;">Kirim Pesan</button>
+                </form>
+
+            </div>
+
+            <!-- Ikon Sosial Media Bawah -->
+            <div class="beranda-socials" style="margin-top: 40px;">
+                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" style="color: #8b949e;"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" style="color: #8b949e;"><i class="fa-brands fa-github"></i></a>
+                <a href="contact.html" aria-label="Email Kontak" style="color: #8b949e;"><i class="fa-regular fa-envelope"></i></a>
+            </div>
+
+            <!-- Copyright Footer -->
+            <p style="text-align: center; font-size: 0.85rem; color: #6e7681; margin-bottom: 40px;">&copy; 2026 Muhammad Adhi. Dibuat untuk Project Pemrograman Web & UI/UX.</p>
+
+        </div>
+    </main>
+
+    <style>
+        @media (max-width: 768px) {
+            .content-wrapper > div:nth-child(2) {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+
+</body>
+</html>
