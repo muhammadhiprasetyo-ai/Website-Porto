@@ -68,7 +68,7 @@
     .hero-bg-layer {
         position: absolute;
         inset: -20px;
-        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.65)), url('background.jpeg');
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.65)), url('img/background.jpeg');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -397,4 +397,44 @@
         margin-left: 12px !important; /* Memperkecil jarak antar menu agar muat */
         font-size: 0.85rem !important;  /* Ukuran font disesuaikan agar pas */
     }
+}
+
+html, body {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    height: 100vh;
+    overflow-y: scroll;
+}
+
+/* Setiap bagian utama diberi snap-align agar berhenti dengan pas */
+.beranda-main {
+    scroll-snap-align: start;
+    min-height: 100vh;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    opacity: 0;
+    animation: fadeInPage 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeInPage {
+    to {
+        opacity: 1;
+    }
+}
+
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
 }
