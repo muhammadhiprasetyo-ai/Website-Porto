@@ -1,449 +1,219 @@
 <html lang="id">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Beranda - Muhammad Adhi</title>
-
     <link rel="stylesheet" href="style.css">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 </head>
-
 <body>
-
-  
-
-    <!-- NAVIGASI FIXED DI PALING ATAS -->
+    
 
     <header class="beranda-nav">
-
         <div class="nav-brand cave-text" id="nav-logo">Adhi</div>
-
         <nav>
-
             <a href="index.html" class="cave-text nav-link">Home</a>
-
             <a href="about.html" class="cave-text nav-link">About</a>
-
             <a href="contact.html" class="cave-text nav-link">Contact</a>
-
         </nav>
-
     </header>
-
-  
-
-    <!-- HERO SECTION FULLSCREEN (TERKUNCI DI BELAKANG) -->
-
+    
     <section class="beranda-hero" id="hero-cave">
-
         <div class="hero-bg-layer" id="hero-bg"></div>
-
-  
-
         <div class="hero-content">
-
             <h1 class="cave-text">MUHAMMAD ADHI</h1>
-
-            <p class="hero-subtitle cave-text">Game Developer, Web Developer, and Pixelart artist</p>
-
-            <p class="hero-small cave-text">Currently interested in developing indie game projects</p>
-
+            <p class="hero-subtitle cave-text">Game Developer, Web Developer, And Pixelart artist</p>
+            <p class="hero-small cave-text">Has made a few indie project before</p>
         </div>
-
     </section>
 
   
 
-    <!-- OVERLAY LINGKARAN CLIP-PATH DARI KURSOR -->
-
+    
     <div class="expanding-overlay" id="circle-mask"></div>
 
-  
-
-    <!-- KONTEN UTAMA / FOOTER -->
+    
 
     <main class="beranda-main" id="main-content">
-
         <div class="content-wrapper">
-
-            <!-- Item 1 -->
-
+            
             <div class="feature-row">
-
                 <div class="feature-img">
-
-                    <img src="unity2.jpeg" alt="Unity">
-
+                    <img src="img/unity2.jpeg" alt="Unity">
                 </div>
-
                 <div class="feature-text">
-
                     <h2>Game Developer</h2>
-
-                    <p>Experienced game developer who has made a few indie game uploaded on itch.io and other platform.</p>
-
+                    <p>Experienced game developer who has made a few indie game uploaded on itch.io and other platform. Has used RPG Maker MV, Unity, Game Maker, and</p>
                 </div>
-
             </div>
-
   
 
-            <!-- Item 2 -->
-
+            
             <div class="feature-row reverse">
-
                 <div class="feature-img">
-
-                    <img src="web.jpeg" alt="web">
-
+                    <img src="img/web.jpeg" alt="web">
                 </div>
-
                 <div class="feature-text text-right">
-
                     <h2>Web Developer</h2>
-
-                    <p>Junior game developer, i only has made one or two website, excluding this one</p>
-
+                    <p>Junior web developer, i has only made one or two website, excluding this one. I will be interested in learning tho<3 </p>
                 </div>
-
             </div>
-
-  
-
-            <!-- Item 3 -->
-
             <div class="feature-row">
-
                 <div class="feature-img">
-
-                    <img src="pixel.jpeg" alt="pixelart">
-
+                    <img src="img/pixel.jpeg" alt="pixelart">
                 </div>
-
                 <div class="feature-text">
-
                     <h2>Pixel Artist</h2>
-
-                    <p>Experineced pixel artist that has contributed to a few project, only use Aseprite</p>
-
+                    <p>Experienced pixel artist that has contributed to a few project but mostly my own, only use Aseprite</p>
                 </div>
-
             </div>
-
-  
-
-            <!-- SECTION KEAHLIAN (PENGGANTI TABEL) -->
 
             <section class="tabel-section" style="margin-top: 70px;">
-
                 <h2 class="tabel-title" style="font-size: 1.8rem; font-weight: 700; color: #111111;">Keahlian & Teknologi</h2>
-
                 <div class="skills-container">
-    <!-- Kartu Kiri -->
+ 
     <div class="skill-card">
         <h3>Web Development</h3>
         <p>Menggunakan teknologi HTML5, CSS3, dan Figma untuk merancang antarmuka website yang responsif dan estetis.</p>
         <span class="skill-badge" style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 0.75rem; font-weight: 600; padding: 5px 12px; border-radius: 20px;">Aktif Digunakan</span>
     </div>
 
-    <!-- Kartu Kanan (Game Development) -->
     <div class="skill-card">
         <h3>Game Development</h3>
         <p>Mengeksplorasi pembuatan game interaktif menggunakan RPG Maker MV serta Unity.</p>
         <span class="skill-badge" style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 0.75rem; font-weight: 600; padding: 5px 12px; border-radius: 20px;">Eksplorasi</span>
     </div>
 </div>
-
             </section>
-
-  
-
-            <!-- Ikon Sosial Media Bawah -->
-
             <div class="beranda-socials">
-
                 <a href="#"><i class="fa-brands fa-instagram"></i></a>
-
                 <a href="#"><i class="fa-brands fa-github"></i></a>
-
                 <a href="#"><i class="fa-regular fa-envelope"></i></a>
-
             </div>
-
-  
-
         </div>
-
     </main>
-
-  
-
-    <!-- JAVASCRIPT: PARALLAX & CLIP-PATH CURSOR CIRCLE -->
-
+  
     <script>
-
         const heroSection = document.getElementById('hero-cave');
-
         const heroBg = document.getElementById('hero-bg');
-
         const caveTexts = document.querySelectorAll('.cave-text');
-
         const navItems = document.querySelectorAll('.beranda-nav .cave-text');
-
         const circleMask = document.getElementById('circle-mask');
-
         const mainContent = document.getElementById('main-content');
-
-  
-
         let mouseX = window.innerWidth / 2;
-
         let mouseY = window.innerHeight / 2;
-
         let currentX = 0, currentY = 0;
-
         const ease = 0.04;
 
-  
-
         window.addEventListener('mousemove', (e) => {
-
             mouseX = e.clientX;
-
             mouseY = e.clientY;
-
-  
-
             caveTexts.forEach(text => {
-
                 const textRect = text.getBoundingClientRect();
-
                 const textX = mouseX - textRect.left;
-
                 const textY = mouseY - textRect.top;
-
                 text.style.setProperty('--tx', `${textX}px`);
-
                 text.style.setProperty('--ty', `${textY}px`);
-
             });
-
         });
-
-  
-
         function animateParallax() {
-
             currentX += ((mouseX / window.innerWidth - 0.5) - currentX) * ease;
-
             currentY += ((mouseY / window.innerHeight - 0.5) - currentY) * ease;
-
-  
-
             const bgMoveX = currentX * -60;
-
             const bgMoveY = currentY * -45;
-
             const bgRotateY = currentX * 7;
-
             const bgRotateX = currentY * -7;
-
-  
-
             heroBg.style.transform = `scale(1.12) translate3d(${bgMoveX}px, ${bgMoveY}px, 0) rotateX(${bgRotateX}deg) rotateY(${bgRotateY}deg)`;
-
             requestAnimationFrame(animateParallax);
-
         }
-
         animateParallax();
-
-  
-
         let targetProgress = 0;
-
         let currentProgress = 0;
-
         let touchStartY = 0;
-
         let lastTopReachTime = 0;
-
         let wasScrolledDown = false;
-
-  
-
         mainContent.addEventListener('scroll', () => {
-
             if (mainContent.scrollTop > 5) {
-
                 wasScrolledDown = true;
-
             } else if (wasScrolledDown && mainContent.scrollTop === 0) {
-
                 lastTopReachTime = Date.now();
-
                 wasScrolledDown = false;
-
             }
-
         });
-
-  
-
-        // Memperbesar radius maksimal agar lingkaran dipastikan menutup seluruh layar dengan aman
-
         function getMaxRadius() {
-
             const corners = [
-
                 { x: 0, y: 0 },
-
                 { x: window.innerWidth, y: 0 },
-
                 { x: 0, y: window.innerHeight },
-
                 { x: window.innerWidth, y: window.innerHeight }
-
             ];
-
             let maxDist = 0;
-
             corners.forEach(corner => {
-
                 const dist = Math.hypot(corner.x - mouseX, corner.y - mouseY);
-
                 if (dist > maxDist) maxDist = dist;
-
             });
-
-            return maxDist * 1.6; // Ditingkatkan dari 1.05 menjadi 1.6 agar lingkaran jauh lebih besar dan menutupi tepi
-
+            return maxDist * 1.6; 
         }
-
-  
-
         window.addEventListener('wheel', (e) => {
-
             if (targetProgress >= 1 && mainContent.scrollTop > 0) return;
-
             if (e.deltaY < 0 && Date.now() - lastTopReachTime < 600) return;
-
-  
-
             if (e.deltaY > 0) {
-
-                targetProgress += e.deltaY * 0.0008; // Lebih lambat & mulus saat fade-in
-
+                targetProgress += e.deltaY * 0.0008; 
             } else {
-
-                targetProgress += e.deltaY * 0.0008; // Lebih cepat saat fade-out
-
+                targetProgress += e.deltaY * 0.0008; 
             }
-
-  
-
             targetProgress = Math.max(0, Math.min(1, targetProgress));
-
         }, { passive: true });
-
-  
-
         window.addEventListener('touchstart', (e) => {
-
             touchStartY = e.touches[0].clientY;
-
         }, { passive: true });
-
-  
-
         window.addEventListener('touchmove', (e) => {
-
             const touchY = e.touches[0].clientY;
-
             const deltaY = touchStartY - touchY;
-
             touchStartY = touchY;
-
-  
-
             if (targetProgress >= 1 && mainContent.scrollTop > 0) return;
-
             if (deltaY < 0 && Date.now() - lastTopReachTime < 600) return;
-
-  
-
             if (deltaY > 0) {
-
                 targetProgress += deltaY * 0.002;
-
             } else {
-
                 targetProgress += deltaY * 0.002;
-
             }
-
-  
-
             targetProgress = Math.max(0, Math.min(1, targetProgress));
-
         }, { passive: true });
-
-  
-
-        const navHeader = document.querySelector('.beranda-nav'); // Ambil elemen header navigasi
-
-  
-
+        const navHeader = document.querySelector('.beranda-nav'); 
         function animateCircle() {
-
             currentProgress += (targetProgress - currentProgress) * 0.1;
-
-  
-
             const maxRadius = getMaxRadius();
-
             const radius = currentProgress * maxRadius;
-
             circleMask.style.clipPath = `circle(${radius}px at ${mouseX}px ${mouseY}px)`;
-
-  
-
-            // Saat lingkaran membuka dan teks berubah menjadi hitam (>= 0.78),
-
-            // konten utama DAN kotak putih navigasi langsung aktif secara bersamaan.
-
             if (currentProgress >= 0.78) {
-
                 mainContent.classList.add('revealed');
-
                 navItems.forEach(item => item.classList.add('nav-dark'));
-
-                navHeader.classList.add('nav-solid'); // Kotak putih langsung muncul
-
+                navHeader.classList.add('nav-solid'); 
             } else {
-
                 mainContent.classList.remove('revealed');
-
                 navItems.forEach(item => item.classList.remove('nav-dark'));
-
-                navHeader.classList.remove('nav-solid'); // Kotak putih hilang kembali ke hero
-
+                navHeader.classList.remove('nav-solid'); 
             }
-
-  
-
             requestAnimationFrame(animateCircle);
-
         }
-
         animateCircle();
+    document.addEventListener("DOMContentLoaded", () => {
+        const links = document.querySelectorAll("a");
 
+        links.forEach(link => {
+            const href = link.getAttribute("href");
+            if (href && !href.startsWith("#") && !href.startsWith("http") && !href.startsWith("mailto")) {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    document.body.classList.add("fade-out");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400); 
+                });
+            }
+        });
+    });
     </script>
 
   
