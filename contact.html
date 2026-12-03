@@ -9,7 +9,6 @@
 </head>
 <body style="background-color: #0d1117; color: #e2e8f0; overflow-y: auto;">
 
-    <!-- NAVIGASI FIXED DI PALING ATAS -->
     <header class="beranda-nav nav-solid" style="background-color: #161b22; border-bottom: 1px solid #30363d;">
         <a href="index.html" class="nav-brand" style="color: #ffffff; font-weight: bold; font-size: 1.1rem; text-decoration: none;">Adhi</a>
         <nav>
@@ -19,27 +18,22 @@
         </nav>
     </header>
 
-    <!-- KONTEN UTAMA HALAMAN CONTACT -->
-    <main class="beranda-main revealed" style="position: relative; inset: auto; padding-top: 130px; opacity: 1; pointer-events: auto; transform: none; background-color: #0d1117;">
+    <main class="beranda-main revealed" style="position: relative; inset: auto; padding-top: 130px; min-height: 100vh; background-color: #0d1117; scroll-snap-align: start;">
         <div class="content-wrapper">
-            
-            <!-- Header Halaman -->
             <div style="text-align: center; margin-bottom: 50px;">
-                <h1 style="font-size: 2.8rem; font-weight: 800; color: #ffffff; margin-bottom: 12px;">Hubungi Saya</h1>
+                <h1 class="interactive-title" style="font-size: 3.5rem; font-weight: 800; color: #ffffff; margin-bottom: 12px; cursor: default;">HUBUNGI SAYA</h1>
                 <p style="font-size: 1.05rem; color: #8b949e;">Silakan kirimkan pesan untuk diskusi proyek, kolaborasi pembuatan website, atau pertanyaan lainnya.</p>
             </div>
 
-            <!-- Grid Informasi Kontak & Form -->
             <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start; margin-bottom: 60px;">
                 
-                <!-- Kotak Informasi Kontak -->
                 <div style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                     <h2 style="font-size: 1.3rem; font-weight: 700; color: #ffffff; margin-bottom: 12px;">Informasi Kontak</h2>
                     <p style="font-size: 0.95rem; color: #8b949e; line-height: 1.6; margin-bottom: 25px;">Terbuka untuk diskusi seputar desain UI/UX, pengembangan website statis, dan pengembangan game.</p>
                     
                     <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 18px; color: #c9d1d9; font-size: 0.95rem;">
                         <div style="width: 40px; height: 40px; background: #0d1117; border: 1px solid #30363d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38bdf8;"><i class="fa-solid fa-envelope"></i></div>
-                        <span>muhammad.adhi@example.com</span>
+                        <span>muhammadhiprasetyo@gmail.com</span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 18px; color: #c9d1d9; font-size: 0.95rem;">
                         <div style="width: 40px; height: 40px; background: #0d1117; border: 1px solid #30363d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38bdf8;"><i class="fa-solid fa-location-dot"></i></div>
@@ -47,11 +41,10 @@
                     </div>
                     <div style="display: flex; align-items: center; gap: 15px; color: #c9d1d9; font-size: 0.95rem;">
                         <div style="width: 40px; height: 40px; background: #0d1117; border: 1px solid #30363d; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #38bdf8;"><i class="fa-brands fa-github"></i></div>
-                        <span>github.com/muhammadadhi</span>
+                        <span>muhammadhiprasetyo-ai</span>
                     </div>
                 </div>
 
-                <!-- Form Kontak dengan Validasi HTML -->
                 <form style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);" action="#" method="post" onsubmit="alert('Terima kasih! Pesan Anda telah berhasil dikirim.'); return false;">
                     
                     <div style="margin-bottom: 20px;">
@@ -85,26 +78,65 @@
 
             </div>
 
-            <!-- Ikon Sosial Media Bawah -->
             <div class="beranda-socials" style="margin-top: 40px;">
                 <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" style="color: #8b949e;"><i class="fa-brands fa-instagram"></i></a>
                 <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" style="color: #8b949e;"><i class="fa-brands fa-github"></i></a>
                 <a href="contact.html" aria-label="Email Kontak" style="color: #8b949e;"><i class="fa-regular fa-envelope"></i></a>
             </div>
 
-            <!-- Copyright Footer -->
             <p style="text-align: center; font-size: 0.85rem; color: #6e7681; margin-bottom: 40px;">&copy; 2026 Muhammad Adhi. Dibuat untuk Project Pemrograman Web & UI/UX.</p>
-
         </div>
     </main>
 
-    <style>
-        @media (max-width: 768px) {
-            .content-wrapper > div:nth-child(2) {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const title = document.querySelector(".interactive-title");
+        if (!title) return;
 
+        const text = title.textContent;
+        title.innerHTML = text.split("").map(char => 
+            char === " " ? " " : `<span style="display:inline-block; font-weight: 800; transition: font-weight 0.08s ease;">${char}</span>`
+        ).join("");
+
+        const spans = title.querySelectorAll("span");
+
+        window.addEventListener("mousemove", (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            spans.forEach(span => {
+                const rect = span.getBoundingClientRect();
+                const spanX = rect.left + rect.width / 2;
+                const spanY = rect.top + rect.height / 2;
+                const distance = Math.hypot(mouseX - spanX, mouseY - spanY);
+
+                const maxDist = 140;
+                if (distance < maxDist) {
+                    const weight = Math.round(300 + (distance / maxDist) * 550);
+                    span.style.fontWeight = Math.max(300, weight);
+                } else {
+                    span.style.fontWeight = "850";
+                }
+            });
+        });
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+        const links = document.querySelectorAll("a");
+
+        links.forEach(link => {
+     
+            const href = link.getAttribute("href");
+            if (href && !href.startsWith("#") && !href.startsWith("http") && !href.startsWith("mailto")) {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    document.body.classList.add("fade-out");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400); 
+                });
+            }
+        });
+    });
+</script>
 </body>
 </html>
