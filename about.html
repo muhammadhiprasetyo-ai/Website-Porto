@@ -9,7 +9,6 @@
 </head>
 <body style="background-color: #0d1117; color: #e2e8f0; overflow-y: auto;">
 
-    <!-- NAVIGASI FIXED DI PALING ATAS -->
     <header class="beranda-nav nav-solid" style="background-color: #161b22; border-bottom: 1px solid #30363d;">
         <a href="index.html" class="nav-brand" style="color: #ffffff; font-weight: bold; font-size: 1.1rem; text-decoration: none;">Adhi</a>
         <nav>
@@ -19,7 +18,6 @@
         </nav>
     </header>
 
-    <!-- KONTEN UTAMA HALAMAN ABOUT -->
     <main class="beranda-main revealed" style="position: relative; inset: auto; padding-top: 130px; min-height: 100vh; background-color: #0d1117; scroll-snap-align: start;">
         <div class="content-wrapper">
             
@@ -28,10 +26,8 @@
                 <p style="font-size: 1.05rem; color: #8b949e;">Mengenal lebih dekat latar belakang, minat, dan keahlian di bidang pengembangan web & game.</p>
             </div>
 
-            <!-- Grid Profil & Detail -->
             <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start; margin-bottom: 60px;">
                 
-                <!-- Kartu Profil Samping -->
                 <div style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                     <img src="img/adhi.jpeg" alt="Foto Profil Muhammad Adhi" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid #30363d; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
                     <h2 style="font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Muhammad Adhi</h2>
@@ -60,7 +56,6 @@
 
             </div>
 
-            <!-- Ikon Sosial Media Bawah -->
             <div class="beranda-socials" style="margin-top: 40px;">
                 <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" style="color: #8b949e;"><i class="fa-brands fa-instagram"></i></a>
                 <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" style="color: #8b949e;"><i class="fa-brands fa-github"></i></a>
@@ -71,7 +66,6 @@
         </div>
     </main>
 
-    <!-- SCRIPT EFEK KETEBALAN HURUF BERDASARKAN KURSOR -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
         const title = document.querySelector(".interactive-title");
@@ -94,7 +88,6 @@
                 const spanY = rect.top + rect.height / 2;
                 const distance = Math.hypot(mouseX - spanX, mouseY - spanY);
 
-                // Semakin dekat kursor, huruf semakin kurus (dari 300 ke 850)
                 const maxDist = 140;
                 if (distance < maxDist) {
                     const weight = Math.round(300 + (distance / maxDist) * 550);
@@ -106,12 +99,12 @@
             });
         });
     });
-    // Menangkap setiap klik pada tautan internal untuk efek transisi mulus
+
     document.addEventListener("DOMContentLoaded", () => {
         const links = document.querySelectorAll("a");
 
         links.forEach(link => {
-            // Pastikan hanya tautan internal halaman web kita yang diberi efek transisi
+      
             const href = link.getAttribute("href");
             if (href && !href.startsWith("#") && !href.startsWith("http") && !href.startsWith("mailto")) {
                 link.addEventListener("click", (e) => {
@@ -119,7 +112,7 @@
                     document.body.classList.add("fade-out");
                     setTimeout(() => {
                         window.location.href = href;
-                    }, 400); // Waktu jeda sesuai durasi transisi CSS
+                    }, 400); 
                 });
             }
         });
