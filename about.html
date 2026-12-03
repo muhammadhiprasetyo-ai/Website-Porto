@@ -20,12 +20,11 @@
     </header>
 
     <!-- KONTEN UTAMA HALAMAN ABOUT -->
-    <main class="beranda-main revealed" style="position: relative; inset: auto; padding-top: 130px; opacity: 1; pointer-events: auto; transform: none; background-color: #0d1117;">
+    <main class="beranda-main revealed" style="position: relative; inset: auto; padding-top: 130px; min-height: 100vh; background-color: #0d1117; scroll-snap-align: start;">
         <div class="content-wrapper">
             
-            <!-- Header Halaman -->
             <div style="text-align: center; margin-bottom: 50px;">
-                <h1 style="font-size: 2.8rem; font-weight: 800; color: #ffffff; margin-bottom: 12px;">Tentang Saya</h1>
+                <h1 class="interactive-title" style="font-size: 3.5rem; font-weight: 800; color: #ffffff; margin-bottom: 12px; cursor: default;">TENTANG SAYA</h1>
                 <p style="font-size: 1.05rem; color: #8b949e;">Mengenal lebih dekat latar belakang, minat, dan keahlian di bidang pengembangan web & game.</p>
             </div>
 
@@ -34,7 +33,7 @@
                 
                 <!-- Kartu Profil Samping -->
                 <div style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-                    <img src="adhi.jpeg" alt="Foto Profil Muhammad Adhi" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid #30363d; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                    <img src="img/adhi.jpeg" alt="Foto Profil Muhammad Adhi" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid #30363d; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
                     <h2 style="font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Muhammad Adhi</h2>
                     <p style="font-size: 0.9rem; font-weight: 600; color: #38bdf8; margin-bottom: 15px;">Pelajar & Pengembang Web / Game</p>
                     <p style="font-size: 0.9rem; color: #8b949e; line-height: 1.5;">Berfokus pada pembuatan desain antarmuka modern yang fungsional, bersih, dan interaktif.</p>
@@ -44,7 +43,7 @@
                 <div style="background-color: #161b22; border: 1px solid #30363d; border-radius: 16px; padding: 35px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                     <h3 style="font-size: 1.3rem; font-weight: 700; color: #ffffff; margin-bottom: 15px;">Perjalanan Belajar & Minat</h3>
                     <p style="font-size: 0.95rem; color: #8b949e; line-height: 1.7; margin-bottom: 15px;">
-                        Halo! Saya Muhammad Adhi, seorang pelajar yang memiliki ketertarikan besar pada dunia pemrograman web, desain UI/UX menggunakan Figma, serta pengembangan game indie. Bagi saya, website bukan sekadar kumpulan informasi, melainkan sebuah pengalaman visual yang nyaman dan estetis untuk dinikmati pengguna.
+                        Halo! Saya Muhammad Adhi, seorang pelajar yang memiliki ketertarikan besar pada dunia pemrograman web, desain UI/UX menggunakan Figma, serta pengembangan game indie.
                     </p>
                     <p style="font-size: 0.95rem; color: #8b949e; line-height: 1.7; margin-bottom: 25px;">
                         Melalui proyek ini, saya menerapkan prinsip konsistensi warna, tata letak responsif, dan struktur kode semantik agar dapat berjalan optimal di berbagai perangkat.
@@ -68,19 +67,63 @@
                 <a href="contact.html" aria-label="Email Kontak" style="color: #8b949e;"><i class="fa-regular fa-envelope"></i></a>
             </div>
 
-            <!-- Copyright Footer -->
             <p style="text-align: center; font-size: 0.85rem; color: #6e7681; margin-bottom: 40px;">&copy; 2026 Muhammad Adhi. Dibuat untuk Project Pemrograman Web & UI/UX.</p>
-
         </div>
     </main>
 
-    <style>
-        @media (max-width: 768px) {
-            .content-wrapper > div:nth-child(2) {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
+    <!-- SCRIPT EFEK KETEBALAN HURUF BERDASARKAN KURSOR -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const title = document.querySelector(".interactive-title");
+        if (!title) return;
 
+        const text = title.textContent;
+        title.innerHTML = text.split("").map(char => 
+            char === " " ? " " : `<span style="display:inline-block; font-weight: 800; transition: font-weight 0.08s ease;">${char}</span>`
+        ).join("");
+
+        const spans = title.querySelectorAll("span");
+
+        window.addEventListener("mousemove", (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            spans.forEach(span => {
+                const rect = span.getBoundingClientRect();
+                const spanX = rect.left + rect.width / 2;
+                const spanY = rect.top + rect.height / 2;
+                const distance = Math.hypot(mouseX - spanX, mouseY - spanY);
+
+                // Semakin dekat kursor, huruf semakin kurus (dari 300 ke 850)
+                const maxDist = 140;
+                if (distance < maxDist) {
+                    const weight = Math.round(300 + (distance / maxDist) * 550);
+                    span.style.fontWeight = Math.max(300, weight);
+                } else {
+                    span.style.fontWeight = "850";
+                }
+    
+            });
+        });
+    });
+    // Menangkap setiap klik pada tautan internal untuk efek transisi mulus
+    document.addEventListener("DOMContentLoaded", () => {
+        const links = document.querySelectorAll("a");
+
+        links.forEach(link => {
+            // Pastikan hanya tautan internal halaman web kita yang diberi efek transisi
+            const href = link.getAttribute("href");
+            if (href && !href.startsWith("#") && !href.startsWith("http") && !href.startsWith("mailto")) {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    document.body.classList.add("fade-out");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400); // Waktu jeda sesuai durasi transisi CSS
+                });
+            }
+        });
+    });
+</script>
 </body>
 </html>
